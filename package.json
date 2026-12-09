@@ -1,6 +1,6 @@
 {
     "name": "openloops-eval",
-    "version": "0.1.0",
+    "version": "0.1.1",
     "description": "Deterministic evals and regression tests for openloops agents: cassette recording, offline replay, behavior assertions and prompt drift reports",
     "keywords": [
         "openloops",
