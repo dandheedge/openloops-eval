@@ -1,0 +1,69 @@
+{
+    "name": "weather-rain",
+    "recordedAt": "2026-12-09T00:00:00.000Z",
+    "slots": [
+        {
+            "requestDigest": "a8abbef097d0fc078c96e1474136678a41d0782056f8dfe31e267132607d05e2",
+            "requestSummary": {
+                "messageCount": 2,
+                "toolNames": [],
+                "systemPromptChars": 0
+            },
+            "response": {
+                "text": "{\"can_answer\":false,\"answer\":\"\",\"reasoning\":\"The weather needs the tool, so the engine handles it.\",\"detected_language\":\"en\",\"activity\":\"Checking the Berlin weather\",\"title\":\"Berlin weather\"}",
+                "toolCalls": [],
+                "stopReason": "stop",
+                "usage": {
+                    "input": 500,
+                    "output": 40,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 540,
+                    "costInUsd": 0.001
+                }
+            }
+        },
+        {
+            "requestDigest": "4fb2caa97888f217a71875677648fc1206c89c4d78467674486262125f1e592f",
+            "requestSummary": {
+                "messageCount": 2,
+                "toolNames": ["weather_lookup"],
+                "systemPromptChars": 0
+            },
+            "response": {
+                "text": "{\"reasoning\":\"The weather question needs the weather_lookup tool.\",\"language\":\"en\",\"state\":{\"objective\":\"Tell the user the Berlin forecast\",\"progress\":\"starting\",\"tried\":\"nothing yet\",\"expecting\":\"the forecast\",\"next\":\"call weather_lookup\"},\"actions\":[{\"tool\":\"weather_lookup\",\"arguments\":{\"city\":\"Berlin\"}}],\"learned\":[],\"activity\":\"Checking the Berlin weather\"}",
+                "toolCalls": [],
+                "stopReason": "stop",
+                "usage": {
+                    "input": 800,
+                    "output": 60,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 860,
+                    "costInUsd": 0.002
+                }
+            }
+        },
+        {
+            "requestDigest": "0bbd6eb131af74a769d8c119f6e43b082adde9a7d23484735c0b3320cf21df8a",
+            "requestSummary": {
+                "messageCount": 3,
+                "toolNames": ["weather_lookup"],
+                "systemPromptChars": 0
+            },
+            "response": {
+                "text": "{\"reasoning\":\"The tool returned the forecast, so I answer.\",\"language\":\"en\",\"state\":{\"objective\":\"Tell the user the Berlin forecast\",\"progress\":\"forecast received\",\"tried\":\"weather_lookup\",\"expecting\":\"nothing\",\"next\":\"answer\"},\"actions\":[{\"tool\":\"respond\",\"arguments\":{\"answer\":\"Expect rain in Berlin today. The forecast says rain with a temperature of 14 degrees.\"}}],\"learned\":[{\"key\":\"berlin_forecast\",\"value\":\"rain, 14C\"}],\"activity\":\"Answering with the forecast\"}",
+                "toolCalls": [],
+                "stopReason": "stop",
+                "usage": {
+                    "input": 900,
+                    "output": 70,
+                    "cacheRead": 0,
+                    "cacheWrite": 0,
+                    "totalTokens": 970,
+                    "costInUsd": 0.003
+                }
+            }
+        }
+    ]
+}
