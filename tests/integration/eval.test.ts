@@ -34,15 +34,17 @@ describe.skipIf(!dbUri)('runEval against a real AgiLoop (integration)', () => {
             scope: Scope.system('openloops-eval integration setup'),
         });
         actor = Actor.fromClaims({ userId: String(created._id ?? '') });
-    });
+    }, 30_000);
 
+    // Cleanup opens a fresh Mongo connection and drops the test database,
+    // which can exceed vitest's 10s default hook timeout on a cold CI runner.
     afterAll(async () => {
         const { MongoClient } = await import('mongodb');
         const client = new MongoClient(dbUri ?? 'mongodb://localhost:27017/');
         await client.connect();
         await client.db(process.env.OPENLOOPS_DB_NAME ?? 'openloops-eval-dev').dropDatabase();
         await client.close();
-    });
+    }, 60_000);
 
     function weatherAgent(): Agent {
         const weatherLookup = new Tool({
