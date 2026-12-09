@@ -1,0 +1,54 @@
+name: Release
+
+on:
+    push:
+        tags:
+            - 'v*'
+
+permissions:
+    contents: write
+    id-token: write
+
+jobs:
+    publish:
+        runs-on: ubuntu-latest
+        steps:
+            - uses: actions/checkout@v5
+
+            - uses: actions/setup-node@v5
+              with:
+                  node-version-file: .nvmrc
+                  registry-url: https://registry.npmjs.org
+
+            # Node 22 bundles npm 10. Pin npm 11.16.0 so every step below,
+            # including the publish, runs under one known toolchain.
+            - name: Upgrade npm
+              run: npm install -g npm@11.16.0
+
+            - run: npm ci
+
+            - run: npm run lint
+
+            - run: npm run check
+
+            - name: Test (unit + Mongo-gated suites)
+              run: npm test
+              env:
+                  OPENLOOPS_DB_URI: mongodb://localhost:27017/
+                  OPENLOOPS_DB_NAME: openloops-eval-ci
+                  JWT_SECRET: ci-only-secret
+
+            - run: npm run build
+
+            # --ignore-scripts skips prepack, which would rebuild dist.
+            # The build step above already produced the artifact that the
+            # gates verified, and this publishes exactly that tarball.
+            # Authentication is pure OIDC trusted publishing: no token
+            # secret, no OTP, provenance signed from the id token.
+            - name: Publish to npm with provenance
+              run: npm publish --provenance --ignore-scripts
+
+            - name: Create GitHub release
+              env:
+                  GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+              run: gh release create "$GITHUB_REF_NAME" --generate-notes --verify-tag

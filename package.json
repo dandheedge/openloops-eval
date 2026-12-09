@@ -1,0 +1,70 @@
+{
+    "name": "openloops-eval",
+    "version": "0.1.0",
+    "description": "Deterministic evals and regression tests for openloops agents: cassette recording, offline replay, behavior assertions and prompt drift reports",
+    "keywords": [
+        "openloops",
+        "ai",
+        "agents",
+        "evals",
+        "testing",
+        "regression",
+        "cassettes"
+    ],
+    "author": "dandheedge",
+    "license": "MIT",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/dandheedge/openloops-eval.git"
+    },
+    "main": "./dist/index.js",
+    "module": "./dist/index.mjs",
+    "types": "./dist/index.d.ts",
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.mjs",
+            "require": "./dist/index.js"
+        }
+    },
+    "files": [
+        "dist",
+        "LICENSE",
+        "CHANGELOG.md"
+    ],
+    "sideEffects": false,
+    "engines": {
+        "node": ">=22.0.0"
+    },
+    "peerDependencies": {
+        "openloops": ">=0.27.0 <0.28.0",
+        "nanosaas": ">=0.15.0 <0.16.0"
+    },
+    "scripts": {
+        "build": "tsup",
+        "check": "tsc --noEmit",
+        "lint": "eslint . && prettier --check .",
+        "fmt": "prettier --write . && eslint --fix .",
+        "test": "vitest run",
+        "test:watch": "vitest",
+        "test:coverage": "vitest run --coverage",
+        "record": "tsx examples/record.ts",
+        "prepack": "npm run build"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.20.0",
+        "@types/node": "^24.0.0",
+        "@vitest/coverage-v8": "^3.0.0",
+        "dotenv": "^16.4.5",
+        "eslint": "^9.20.0",
+        "eslint-config-prettier": "^9.1.0",
+        "nanosaas": "^0.15.0",
+        "openloops": "^0.27.0",
+        "prettier": "^3.4.2",
+        "tsup": "^8.3.6",
+        "tsx": "^4.19.2",
+        "typescript": "^5.7.0",
+        "typescript-eslint": "^8.23.0",
+        "vitest": "^3.0.0"
+    }
+}
